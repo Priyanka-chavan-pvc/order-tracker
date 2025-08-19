@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📦 Order Delivery Tracking App</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Meta tags for SEO -->
+    <meta
+      name="description"
+      content="Track your orders in real-time with our delivery tracking app built using React, Vite, and TypeScript."
+    />
+    <meta name="author" content="Your Name" />
+    <meta property="og:title" content="Order Delivery Tracking App" />
+    <meta
+      property="og:description"
+      content="Real-time delivery tracking powered by React, Vite & TypeScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo.svg" />
+
+    <!-- Loader Styles -->
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f9fafb, #eef2f3);
+        color: #222;
+      }
+
+      #root {
+        min-height: 100vh;
+      }
+
+      
+    </style>
+  </head>
+  <body>
+   
+
+    <!-- React mounts here -->
+    <div id="root"></div>
+
+    <!-- React/Vite entry point -->
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Script to hide loader once React mounts -->
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const rootObserver = new MutationObserver(() => {
+          const loader = document.getElementById("loader");
+          if (document.getElementById("root").children.length > 0 && loader) {
+            loader.style.display = "none";
+            rootObserver.disconnect();
+          }
+        });
+
+        rootObserver.observe(document.getElementById("root"), {
+          childList: true,
+        });
+      });
+    </script>
+  </body>
+</html>
